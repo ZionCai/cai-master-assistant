@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>学术答辩PPT — 三版风格预览</title>
+<style>
+/* ============================================================
+   设计系统 · Design System
+   ============================================================
+
+   Variant A "学术经典" — Academic Classic
+     Primary:   #1B2D4F  (deep navy)
+     Accent:    #C8963E  (warm gold)
+     BG light:  #F5F3EE  (warm paper)
+     BG white:  #FFFFFF
+     Text:      #1A1A1A
+     Text sub:  #6B7280
+     Font:      "Noto Serif SC" (headings), "Noto Sans SC" (body)
+
+   Variant B "瑞士现代" — Swiss Modern
+     Primary:   #111827  (near black)
+     Accent:    #E0533D  (vermillion)
+     BG:        #FAFAFA
+     Text:      #111827
+     Text sub:  #9CA3AF
+     Font:      "DM Sans" (headings), system sans (body)
+
+   Variant C "暗色学术" — Dark Academic
+     Primary:   #F0C060  (warm gold on dark)
+     BG dark:   #14141B
+     BG card:   #1E1E28
+     Text:      #E8E8ED
+     Text sub:  #8888A0
+     Font:      "DM Serif Display" (headings), "JetBrains Mono" (labels)
+
+   共通 Slide Spec
+     1920 × 1080
+     H1 (cover):  72–96px
+     H2 (title):  52–64px
+     H3 (card):   28–34px
+     Body:        22–26px
+     Meta:        16–18px
+     Padding:     100–120px
+   ============================================================ -->
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;600;700;900&family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&family=JetBrains+Mono:wght@400;500&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --padX: 60px;
+  --padY: 80px;
+}
+
+body {
+  font-family: "Noto Sans SC", system-ui, sans-serif;
+  background: #1A1A1A;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ---- Tab Switcher ---- */
+.tabs {
+  display: flex;
+  gap: 2px;
+  margin: 36px 0 0;
+  z-index: 10;
+}
+.tab-btn {
+  padding: 12px 32px;
+  border: none;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  color: #999;
+  background: #2A2A2A;
+  letter-spacing: 0.5px;
+  transition: all 0.2s;
+}
+.tab-btn:first-child { border-radius: 8px 0 0 8px; }
+.tab-btn:last-child  { border-radius: 0 8px 8px 0; }
+.tab-btn.active { background: #444; color: #FFF; }
+.tab-btn:hover:not(.active) { color: #CCC; background: #333; }
+
+/* ---- Stage ---- */
+.stage {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 40px var(--padX) 140px;
+  flex: 1;
+}
+
+.deck {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  background: #FFF;
+  box-shadow: 0 20px 80px rgba(0,0,0,0.5);
+  overflow: hidden;
+  transform-origin: top center;
+}
+
+/* ---- Slide visibility (CRITICAL) ---- */
+.slide:not(.active) { display: none !important; }
+
+.slide {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+}
+
+/* ---- Nav ---- */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 0 48px;
+  z-index: 10;
+}
+.nav button {
+  padding: 10px 28px;
+  border: 1px solid #555;
+  background: transparent;
+  color: #CCC;
+  font-size: 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: all 0.15s;
+}
+.nav button:hover { background: #333; color: #FFF; border-color: #777; }
+.nav .page-indicator { color: #888; font-size: 14px; min-width: 60px; text-align: center; }
+
+.page-footer {
+  position: absolute;
+  bottom: 60px;
+  left: 120px;
+  right: 120px;
+  font-size: 14px;
+  color: inherit;
+  opacity: 0.4;
+}
+
+/* ============================================================
+   Variant A: 学术经典
+   ============================================================ */
+.v-a { --pri: #1B2D4F; --acc: #C8963E; }
+.v-a .s-cover {
+  background: var(--pri);
+  display: flex;
+  align-items: center;
+  padding: 0 140px;
+}
+.v-a .s-cover .cover-left { flex: 1; }
+.v-a .s-cover .cover-left .uni-tag {
+  display: inline-block;
+  font-size: 16px;
+  color: rgba(255,255,255,0.55);
+  letter-spacing: 2px;
+  margin-bottom: 32px;
+  text-transform: uppercase;
+}
+.v-a .s-cover .cover-left h1 {
+  font-family: "Noto Serif SC", serif;
+  font-size: 76px;
+  font-weight: 900;
+  color: #FFF;
+  line-height: 1.3;
+  letter-spacing: 2px;
+}
+.v-a .s-cover .cover-left .subtitle {
+  font-size: 22px;
+  color: rgba(255,255,255,0.6);
+  margin-top: 28px;
+  font-weight: 300;
+}
+.v-a .s-cover .cover-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 18px;
+  min-width: 340px;
+}
+.v-a .s-cover .cover-right .meta-item {
+  color: rgba(255,255,255,0.55);
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+.v-a .s-cover .accent-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: var(--acc);
+}
+
+.v-a .s-content {
+  background: #F5F3EE;
+  display: flex;
+  flex-direction: column;
+  padding: 90px 120px 100px;
+}
+.v-a .s-content .sec-label {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--acc);
+  margin-bottom: 12px;
+}
+.v-a .s-content h2 {
+  font-family: "Noto Serif SC", serif;
+  font-size: 52px;
+  font-weight: 700;
+  color: var(--pri);
+  line-height: 1.3;
+  margin-bottom: 50px;
+  max-width: 80%;
+}
+.v-a .s-content .grid-3 {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 32px;
+  align-content: start;
+}
+.v-a .s-content .card {
+  background: #FFF;
+  padding: 40px 36px;
+  border-top: 3px solid var(--acc);
+}
+.v-a .s-content .card h3 {
+  font-family: "Noto Serif SC", serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--pri);
+  margin-bottom: 16px;
+}
+.v-a .s-content .card p {
+  font-size: 18px;
+  line-height: 1.75;
+  color: #4B5563;
+}
+.v-a .s-content .page-footer { color: #8B7355; }
+
+.v-a .s-toc {
+  background: #FFF;
+  padding: 90px 140px 100px;
+  display: flex;
+  flex-direction: column;
+}
+.v-a .s-toc h2 {
+  font-family: "Noto Serif SC", serif;
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--pri);
+  margin-bottom: 48px;
+}
+.v-a .s-toc .toc-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.v-a .s-toc .toc-item {
+  display: flex;
+  align-items: baseline;
+  gap: 28px;
+  padding: 18px 0;
+  border-bottom: 1px solid #E5E0D8;
+}
+.v-a .s-toc .toc-num {
+  font-family: "DM Serif Display", serif;
+  font-size: 28px;
+  color: var(--acc);
+  min-width: 48px;
+}
+.v-a .s-toc .toc-title {
+  font-size: 22px;
+  color: var(--pri);
+}
+.v-a .s-toc .toc-dot {
+  flex: 1;
+  border-bottom: 1px dotted #CCC;
+  margin: 0 16px;
+}
+.v-a .s-toc .toc-page {
+  font-size: 16px;
+  color: #999;
+  min-width: 32px;
+  text-align: right;
+}
+
+/* ============================================================
+   Variant B: 瑞士现代
+   ============================================================ */
+.v-b { --pri: #111827; --acc: #E0533D; }
+.v-b .s-cover {
+  background: #FAFAFA;
+  display: grid;
+  grid-template-columns: 540px 1fr;
+  padding: 0;
+}
+.v-b .s-cover .cover-text {
+  padding: 120px 0 100px 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.v-b .s-cover .cover-text .tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  color: var(--acc);
+  letter-spacing: 2px;
+  margin-bottom: 36px;
+}
+.v-b .s-cover .cover-text h1 {
+  font-family: "DM Sans", sans-serif;
+  font-size: 84px;
+  font-weight: 600;
+  color: var(--pri);
+  line-height: 1.1;
+  letter-spacing: -1px;
+}
+.v-b .s-cover .cover-text .sub {
+  font-size: 20px;
+  color: #9CA3AF;
+  margin-top: 32px;
+  font-weight: 400;
+}
+.v-b .s-cover .cover-visual {
+  background: var(--acc);
+  position: relative;
+  overflow: hidden;
+}
+.v-b .s-cover .cover-visual .big-num {
+  position: absolute;
+  right: -40px;
+  bottom: -20px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 420px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.12);
+  line-height: 1;
+}
+.v-b .s-cover .cover-visual .meta-col {
+  position: absolute;
+  bottom: 80px;
+  left: 80px;
+  color: rgba(255,255,255,0.8);
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+
+.v-b .s-content {
+  background: #FAFAFA;
+  display: grid;
+  grid-template-columns: 1fr 0.8fr;
+  padding: 100px 120px;
+  gap: 0;
+}
+.v-b .s-content .left-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-right: 80px;
+}
+.v-b .s-content .left-col .idx {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  color: var(--acc);
+  margin-bottom: 20px;
+}
+.v-b .s-content .left-col h2 {
+  font-family: "DM Sans", sans-serif;
+  font-size: 56px;
+  font-weight: 600;
+  color: var(--pri);
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  margin-bottom: 32px;
+}
+.v-b .s-content .left-col p {
+  font-size: 20px;
+  line-height: 1.8;
+  color: #6B7280;
+  max-width: 540px;
+}
+.v-b .s-content .right-col {
+  background: #FFF;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px 48px;
+  gap: 36px;
+}
+.v-b .s-content .right-col .point {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+.v-b .s-content .right-col .point-num {
+  font-family: "DM Sans", sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--acc);
+  line-height: 1;
+  min-width: 36px;
+}
+.v-b .s-content .right-col .point h4 {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--pri);
+  margin-bottom: 4px;
+}
+.v-b .s-content .right-col .point p {
+  font-size: 16px;
+  color: #9CA3AF;
+  line-height: 1.5;
+}
+.v-b .s-content .page-footer { color: #9CA3AF; }
+
+.v-b .s-toc {
+  background: #FFF;
+  padding: 90px 120px 100px;
+  display: flex;
+  flex-direction: column;
+}
+.v-b .s-toc h2 {
+  font-family: "DM Sans", sans-serif;
+  font-size: 48px;
+  font-weight: 600;
+  color: var(--pri);
+  margin-bottom: 8px;
+}
+.v-b .s-toc .toc-sub {
+  font-size: 16px;
+  color: #9CA3AF;
+  margin-bottom: 48px;
+}
+.v-b .s-toc .toc-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-content: start;
+}
+.v-b .s-toc .toc-card {
+  background: #FAFAFA;
+  padding: 32px 36px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.v-b .s-toc .toc-card .num {
+  font-family: "DM Sans", sans-serif;
+  font-size: 48px;
+  font-weight: 700;
+  color: #DDD;
+}
+.v-b .s-toc .toc-card .title {
+  font-size: 20px;
+  color: var(--pri);
+  font-weight: 500;
+}
+
+/* ============================================================
+   Variant C: 暗色学术
+   ============================================================ */
+.v-c { --pri: #F0C060; --acc: #E8A030; }
+.v-c .s-cover {
+  background: #14141B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 200px;
+}
+.v-c .s-cover .center-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.v-c .s-cover .center-block .rule {
+  width: 60px;
+  height: 2px;
+  background: var(--pri);
+  margin-bottom: 48px;
+}
+.v-c .s-cover .center-block h1 {
+  font-family: "DM Serif Display", serif;
+  font-size: 88px;
+  font-weight: 400;
+  color: #FFF;
+  line-height: 1.2;
+  letter-spacing: 2px;
+}
+.v-c .s-cover .center-block .sub {
+  font-size: 20px;
+  color: #8888A0;
+  margin-top: 36px;
+  letter-spacing: 1px;
+}
+.v-c .s-cover .bottom-meta {
+  position: absolute;
+  bottom: 80px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  font-size: 14px;
+  color: #555;
+  letter-spacing: 2px;
+}
+
+.v-c .s-content {
+  background: #14141B;
+  display: flex;
+  flex-direction: column;
+  padding: 90px 120px 100px;
+}
+.v-c .s-content .section-header {
+  margin-bottom: 56px;
+}
+.v-c .s-content .section-header .bar {
+  width: 40px;
+  height: 3px;
+  background: var(--pri);
+  margin-bottom: 24px;
+}
+.v-c .s-content .section-header h2 {
+  font-family: "DM Serif Display", serif;
+  font-size: 52px;
+  font-weight: 400;
+  color: #FFF;
+  line-height: 1.3;
+  max-width: 70%;
+}
+.v-c .s-content .cards-row {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 28px;
+  align-content: start;
+}
+.v-c .s-content .card {
+  background: #1E1E28;
+  padding: 44px 36px;
+  border-left: 2px solid var(--pri);
+}
+.v-c .s-content .card .card-icon {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  color: var(--pri);
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+}
+.v-c .s-content .card h3 {
+  font-size: 24px;
+  font-weight: 500;
+  color: #E8E8ED;
+  margin-bottom: 16px;
+  line-height: 1.4;
+}
+.v-c .s-content .card p {
+  font-size: 17px;
+  line-height: 1.75;
+  color: #8888A0;
+}
+.v-c .s-content .page-footer { color: #555; }
+
+.v-c .s-toc {
+  background: #14141B;
+  padding: 90px 160px 100px;
+  display: flex;
+  flex-direction: column;
+}
+.v-c .s-toc h2 {
+  font-family: "DM Serif Display", serif;
+  font-size: 44px;
+  font-weight: 400;
+  color: #FFF;
+  margin-bottom: 52px;
+}
+.v-c .s-toc .toc-rows {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.v-c .s-toc .toc-row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.v-c .s-toc .toc-row .num {
+  font-family: "DM Serif Display", serif;
+  font-size: 28px;
+  color: var(--pri);
+  min-width: 40px;
+}
+.v-c .s-toc .toc-row .title {
+  font-size: 20px;
+  color: #E8E8ED;
+  flex: 1;
+}
+.v-c .s-toc .toc-row .pg {
+  font-size: 14px;
+  color: #555;
+}
+</style>
+</head>
+<body>
+
+<!-- Tab Switcher -->
+<div class="tabs" id="tabs">
+  <button class="tab-btn active" data-variant="a">A · 学术经典</button>
+  <button class="tab-btn"        data-variant="b">B · 瑞士现代</button>
+  <button class="tab-btn"        data-variant="c">C · 暗色学术</button>
+</div>
+
+<div class="stage" id="stage">
+  <div class="deck" id="deck">
+    <!-- ============================================================
+         Variant A Slides
+         ============================================================ -->
+    <div class="slide v-a active" data-variant="a" data-index="0">
+      <div class="s-cover" style="position:relative;width:100%;height:100%;">
+        <div class="cover-left">
+          <div class="uni-tag">Literature Review · Defense</div>
+          <h1>基于深度学习的<br>医学影像分析<br>研究综述</h1>
+          <div class="subtitle">从传统方法到基础模型的技术演进与未来展望</div>
+        </div>
+        <div class="cover-right">
+          <div class="meta-item">答辩人：张明远</div>
+          <div class="meta-item">导师：李志强 教授</div>
+          <div class="meta-item">2026 年 5 月</div>
+        </div>
+        <div class="accent-bar"></div>
+      </div>
+    </div>
+
+    <div class="slide v-a" data-variant="a" data-index="1">
+      <div class="s-toc" style="position:relative;width:100%;height:100%;">
+        <h2>目  录</h2>
+        <div class="toc-list">
+          <div class="toc-item"><span class="toc-num">01</span><span class="toc-title">研究背景与问题定义</span><span class="toc-dot"></span><span class="toc-page">03</span></div>
+          <div class="toc-item"><span class="toc-num">02</span><span class="toc-title">关键技术与方法演进</span><span class="toc-dot"></span><span class="toc-page">06</span></div>
+          <div class="toc-item"><span class="toc-num">03</span><span class="toc-title">代表性文献深度分析</span><span class="toc-dot"></span><span class="toc-page">10</span></div>
+          <div class="toc-item"><span class="toc-num">04</span><span class="toc-title">研究趋势与未来方向</span><span class="toc-dot"></span><span class="toc-page">14</span></div>
+          <div class="toc-item"><span class="toc-num">05</span><span class="toc-title">总结与展望</span><span class="toc-dot"></span><span class="toc-page">17</span></div>
+        </div>
+        <div class="page-footer">文献综述答辩报告</div>
+      </div>
+    </div>
+
+    <div class="slide v-a" data-variant="a" data-index="2">
+      <div class="s-content" style="position:relative;width:100%;height:100%;">
+        <div class="sec-label">Section 01</div>
+        <h2>研究背景与关键挑战</h2>
+        <div class="grid-3">
+          <div class="card">
+            <h3>数据稀缺性</h3>
+            <p>高质量标注医学影像数据获取困难，标注成本高且需要专家知识，数据隐私法规进一步限制共享。</p>
+          </div>
+          <div class="card">
+            <h3>模型可解释性</h3>
+            <p>深度学习模型的"黑箱"特性在临床场景引发信任问题，医生需要理解模型决策依据。</p>
+          </div>
+          <div class="card">
+            <h3>跨模态融合</h3>
+            <p>CT、MRI、X光等多模态影像的有效融合仍是开放问题，信息互补与冗余平衡是关键。</p>
+          </div>
+        </div>
+        <div class="page-footer">文献综述答辩报告 · 第 1 章</div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         Variant B Slides
+         ============================================================ -->
+    <div class="slide v-b" data-variant="b" data-index="0">
+      <div class="s-cover" style="position:relative;width:100%;height:100%;">
+        <div class="cover-text">
+          <div class="tag">DEFENSE · 2026</div>
+          <h1>深度学习<br>医学影像<br>研究综述</h1>
+          <div class="sub">A Comprehensive Survey of Deep Learning<br>in Medical Image Analysis</div>
+        </div>
+        <div class="cover-visual">
+          <div class="big-num">03</div>
+          <div class="meta-col">答辩人 张明远<br>导师 李志强 教授<br>2026.05</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide v-b" data-variant="b" data-index="1">
+      <div class="s-toc" style="position:relative;width:100%;height:100%;">
+        <h2>目  录</h2>
+        <div class="toc-sub">Contents</div>
+        <div class="toc-grid">
+          <div class="toc-card"><span class="num">01</span><span class="title">研究背景与问题定义</span></div>
+          <div class="toc-card"><span class="num">02</span><span class="title">关键技术与方法演进</span></div>
+          <div class="toc-card"><span class="num">03</span><span class="title">代表性文献深度分析</span></div>
+          <div class="toc-card"><span class="num">04</span><span class="title">研究趋势与未来方向</span></div>
+          <div class="toc-card"><span class="num">05</span><span class="title">总结与展望</span></div>
+          <div class="toc-card"><span class="num">06</span><span class="title">参考文献</span></div>
+        </div>
+        <div class="page-footer">Literature Review Defense</div>
+      </div>
+    </div>
+
+    <div class="slide v-b" data-variant="b" data-index="2">
+      <div class="s-content" style="position:relative;width:100%;height:100%;">
+        <div class="left-col">
+          <div class="idx">/ 01</div>
+          <h2>研究背景<br>与关键挑战</h2>
+          <p>医学影像AI正经历从专用模型到基础模型的范式迁移，但临床落地仍面临多重障碍。</p>
+        </div>
+        <div class="right-col">
+          <div class="point">
+            <span class="point-num">1</span>
+            <div><h4>数据瓶颈</h4><p>高质量标注稀缺，多中心数据异质性强</p></div>
+          </div>
+          <div class="point">
+            <span class="point-num">2</span>
+            <div><h4>可解释性</h4><p>临床决策需要透明推理，不可解释=不可采纳</p></div>
+          </div>
+          <div class="point">
+            <span class="point-num">3</span>
+            <div><h4>泛化能力</h4><p>单中心训练的模型在多中心数据上性能衰减显著</p></div>
+          </div>
+        </div>
+        <div class="page-footer">Literature Review Defense · Chapter 1</div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         Variant C Slides
+         ============================================================ -->
+    <div class="slide v-c" data-variant="c" data-index="0">
+      <div class="s-cover" style="position:relative;width:100%;height:100%;">
+        <div class="center-block">
+          <div class="rule"></div>
+          <h1>深度学习<br>医学影像分析<br>研究综述</h1>
+          <div class="sub">从传统方法到基础模型的技术演进</div>
+        </div>
+        <div class="bottom-meta">张明远 · 李志强 教授 · 2026 年 5 月</div>
+      </div>
+    </div>
+
+    <div class="slide v-c" data-variant="c" data-index="1">
+      <div class="s-toc" style="position:relative;width:100%;height:100%;">
+        <h2>目  录</h2>
+        <div class="toc-rows">
+          <div class="toc-row"><span class="num">01</span><span class="title">研究背景与问题定义</span><span class="pg">03</span></div>
+          <div class="toc-row"><span class="num">02</span><span class="title">关键技术与方法演进</span><span class="pg">06</span></div>
+          <div class="toc-row"><span class="num">03</span><span class="title">代表性文献深度分析</span><span class="pg">10</span></div>
+          <div class="toc-row"><span class="num">04</span><span class="title">研究趋势与未来方向</span><span class="pg">14</span></div>
+          <div class="toc-row"><span class="num">05</span><span class="title">总结与展望</span><span class="pg">17</span></div>
+        </div>
+        <div class="page-footer">Literature Review · Defense Presentation</div>
+      </div>
+    </div>
+
+    <div class="slide v-c" data-variant="c" data-index="2">
+      <div class="s-content" style="position:relative;width:100%;height:100%;">
+        <div class="section-header">
+          <div class="bar"></div>
+          <h2>研究背景与关键挑战</h2>
+        </div>
+        <div class="cards-row">
+          <div class="card">
+            <div class="card-icon">CHALLENGE / 01</div>
+            <h3>数据稀缺性与标注成本</h3>
+            <p>高质量标注医学影像数据获取困难，专家标注成本高昂，隐私法规限制数据共享与多中心协作。</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">CHALLENGE / 02</div>
+            <h3>模型可解释性不足</h3>
+            <p>深度模型的"黑箱"特性导致临床信任缺失，医生需要理解模型决策的逻辑依据和置信度来源。</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">CHALLENGE / 03</div>
+            <h3>跨模态融合与泛化</h3>
+            <p>CT/MRI/X光等多模态信息的有效融合、跨中心泛化能力和小样本场景的鲁棒性仍待突破。</p>
+          </div>
+        </div>
+        <div class="page-footer">Literature Review · Defense Presentation · Chapter 1</div>
+      </div>
+    </div>
+
+  </div><!-- /deck -->
+</div><!-- /stage -->
+
+<!-- Navigation -->
+<div class="nav" id="nav">
+  <button id="prevBtn">← 上一页</button>
+  <span class="page-indicator" id="pageIndicator">1 / 3</span>
+  <button id="nextBtn">下一页 →</button>
+</div>
+
+<script>
+// ============================================================
+// State
+// ============================================================
+let currentVariant = 'a';
+let currentSlide = 0;
+const SLIDES_PER_VARIANT = 3;
+
+// Persist
+const STORAGE_KEY = 'ppt-preview-pos';
+const saved = localStorage.getItem(STORAGE_KEY);
+if (saved) {
+  try {
+    const { variant, slide } = JSON.parse(saved);
+    if (variant) currentVariant = variant;
+    if (typeof slide === 'number') currentSlide = slide;
+  } catch(e) {}
+}
+
+// ============================================================
+// DOM refs
+// ============================================================
+const deck = document.getElementById('deck');
+const stage = document.getElementById('stage');
+const tabs  = document.getElementById('tabs');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+const pageInd = document.getElementById('pageIndicator');
+
+// ============================================================
+// Scale
+// ============================================================
+function resize() {
+  const padX = 120; // 60px * 2
+  const padY = 200; // nav + tab + gaps
+  const scale = Math.min(
+    (window.innerWidth - padX) / 1920,
+    (window.innerHeight - padY) / 1080
+  );
+  deck.style.transform = `scale(${scale})`;
+}
+window.addEventListener('resize', resize);
+resize();
+
+// ============================================================
+// Render
+// ============================================================
+function render() {
+  // Hide all slides
+  document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+
+  // Show current
+  const sel = `.slide[data-variant="${currentVariant}"][data-index="${currentSlide}"]`;
+  const active = document.querySelector(sel);
+  if (active) active.classList.add('active');
+
+  // Update tab buttons
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.variant === currentVariant);
+  });
+
+  // Page indicator
+  pageInd.textContent = `${currentSlide + 1} / ${SLIDES_PER_VARIANT}`;
+
+  // Persist
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({
+    variant: currentVariant, slide: currentSlide
+  }));
+}
+
+// ============================================================
+// Controls
+// ============================================================
+prevBtn.addEventListener('click', () => {
+  if (currentSlide > 0) { currentSlide--; render(); }
+});
+nextBtn.addEventListener('click', () => {
+  if (currentSlide < SLIDES_PER_VARIANT - 1) { currentSlide++; render(); }
+});
+
+tabs.addEventListener('click', (e) => {
+  const btn = e.target.closest('.tab-btn');
+  if (!btn) return;
+  currentVariant = btn.dataset.variant;
+  currentSlide = 0;
+  render();
+});
+
+// Keyboard
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft')  { if (currentSlide > 0) { currentSlide--; render(); } }
+  if (e.key === 'ArrowRight') { if (currentSlide < SLIDES_PER_VARIANT - 1) { currentSlide++; render(); } }
+});
+
+// ============================================================
+// Init
+// ============================================================
+render();
+</script>
+
+</body>
+</html>

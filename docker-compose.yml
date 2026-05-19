@@ -1,0 +1,38 @@
+# ============================================================
+# 学术论文智能助手 — Docker Compose部署
+# ============================================================
+# 使用方式:
+#   1. 配置环境变量: cp backend/.env.example backend/.env (并编辑)
+#   2. 构建并启动:   docker-compose up -d --build
+#   3. 访问:         http://localhost:3000
+# ============================================================
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: paper-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite+aiosqlite:///./data/papers.db
+      - LOG_LEVEL=INFO
+    volumes:
+      - ./backend/data:/app/data
+      - ./backend/.env:/app/.env:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: paper-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
